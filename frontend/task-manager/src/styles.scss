@@ -1,0 +1,90 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap');
+
+:root {
+  --bg: #0f1117; --surface: #1a1d27; --surface-2: #222535; --border: #2e3148;
+  --accent: #4f8ef7; --accent-hover: #3a7aed; --success: #2ecc71; --danger: #e74c3c;
+  --warning: #f39c12; --text: #e8eaf0; --text-muted: #8b90a8;
+  --pending: #f39c12; --done: #2ecc71; --radius: 8px; --radius-lg: 14px;
+  --shadow: 0 4px 24px rgba(0,0,0,0.35); --font: 'IBM Plex Sans', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: var(--bg); color: var(--text); font-family: var(--font); font-size: 15px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+
+.page-wrapper { min-height: 100vh; display: flex; flex-direction: column; }
+.page-header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 0 2rem; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 12px rgba(0,0,0,0.3); }
+.header-content { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.page-title { font-size: 1.25rem; font-weight: 600; display: flex; align-items: center; gap: 10px; }
+.title-icon { background: var(--accent); color: white; width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; }
+.main-content { max-width: 1100px; width: 100%; margin: 2rem auto; padding: 0 2rem; flex: 1; }
+
+.btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 18px; border-radius: var(--radius); font-size: 0.9rem; font-weight: 500; font-family: var(--font); cursor: pointer; border: none; transition: all 0.18s ease; }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.btn-primary { background: var(--accent); color: white; }
+.btn-primary:hover:not(:disabled) { background: var(--accent-hover); transform: translateY(-1px); }
+.btn-outline { background: transparent; color: var(--text-muted); border: 1px solid var(--border); }
+.btn-outline:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+
+.alert { padding: 12px 16px; border-radius: var(--radius); margin-bottom: 1.25rem; font-size: 0.9rem; font-weight: 500; }
+.alert-success { background: rgba(46,204,113,0.12); border: 1px solid rgba(46,204,113,0.3); color: var(--success); }
+.alert-error { background: rgba(231,76,60,0.12); border: 1px solid rgba(231,76,60,0.3); color: var(--danger); }
+
+.filtros { display: flex; align-items: center; gap: 10px; margin-bottom: 1.5rem; flex-wrap: wrap; }
+.filtros-label { color: var(--text-muted); font-size: 0.85rem; }
+.btn-filtro { padding: 6px 14px; border-radius: 20px; font-size: 0.83rem; font-family: var(--font); font-weight: 500; cursor: pointer; border: 1px solid var(--border); background: transparent; color: var(--text-muted); transition: all 0.15s; }
+.btn-filtro.ativo, .btn-filtro:hover { background: var(--surface-2); color: var(--text); border-color: var(--accent); }
+.btn-filtro.pendente.ativo { border-color: var(--pending); color: var(--pending); }
+.btn-filtro.concluida.ativo { border-color: var(--done); color: var(--done); }
+
+.table-wrapper { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow); }
+.tarefas-table { width: 100%; border-collapse: collapse; }
+.tarefas-table thead tr { background: var(--surface-2); border-bottom: 1px solid var(--border); }
+.tarefas-table th { padding: 12px 16px; text-align: left; font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); }
+.tarefas-table td { padding: 14px 16px; font-size: 0.9rem; vertical-align: middle; border-bottom: 1px solid rgba(255,255,255,0.04); }
+.tarefas-table tbody tr:last-child td { border-bottom: none; }
+.tarefas-table tbody tr:hover { background: rgba(255,255,255,0.025); }
+.tarefas-table tbody tr.concluida .col-titulo { text-decoration: line-through; color: var(--text-muted); }
+.col-id { font-family: var(--font-mono); color: var(--text-muted); font-size: 0.8rem; width: 50px; }
+.col-titulo { font-weight: 500; }
+.col-desc { color: var(--text-muted); font-size: 0.85rem; max-width: 280px; }
+.col-data { color: var(--text-muted); font-size: 0.82rem; font-family: var(--font-mono); white-space: nowrap; }
+
+.badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; }
+.badge-pendente { background: rgba(243,156,18,0.15); color: var(--pending); border: 1px solid rgba(243,156,18,0.3); }
+.badge-concluida { background: rgba(46,204,113,0.12); color: var(--done); border: 1px solid rgba(46,204,113,0.3); }
+
+.col-acoes { white-space: nowrap; }
+.btn-acao { background: none; border: none; cursor: pointer; padding: 6px 8px; border-radius: 6px; font-size: 1rem; transition: background 0.15s; margin-right: 2px; }
+.btn-acao:hover { background: var(--surface-2); }
+
+.empty-state { text-align: center; padding: 4rem 2rem; color: var(--text-muted); }
+.empty-icon { font-size: 3rem; margin-bottom: 1rem; }
+.empty-state p { margin-bottom: 1.5rem; }
+
+.loading { display: flex; align-items: center; gap: 12px; color: var(--text-muted); padding: 3rem; justify-content: center; }
+.spinner { width: 22px; height: 22px; border: 2px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.7s linear infinite; }
+.spinner-sm { width: 14px; height: 14px; border: 2px solid rgba(255,255,255,0.3); border-top-color: white; border-radius: 50%; animation: spin 0.7s linear infinite; display: inline-block; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.contagem { margin-top: 1rem; font-size: 0.82rem; color: var(--text-muted); text-align: right; }
+
+.form-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 2rem; max-width: 640px; box-shadow: var(--shadow); }
+.form-group { margin-bottom: 1.5rem; }
+.form-label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--text-muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.04em; }
+.required { color: var(--danger); }
+.form-control { width: 100%; background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius); color: var(--text); font-family: var(--font); font-size: 0.92rem; padding: 10px 14px; transition: border-color 0.18s; outline: none; resize: vertical; }
+.form-control:focus { border-color: var(--accent); }
+.form-control.is-invalid { border-color: var(--danger); }
+.form-control::placeholder { color: var(--text-muted); }
+.invalid-feedback { color: var(--danger); font-size: 0.8rem; margin-top: 5px; }
+.char-count { text-align: right; font-size: 0.75rem; color: var(--text-muted); margin-top: 4px; }
+.form-actions { display: flex; gap: 12px; justify-content: flex-end; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+
+@media (max-width: 768px) {
+  .main-content { padding: 0 1rem; margin: 1rem auto; }
+  .page-header { padding: 0 1rem; }
+  .header-content { flex-direction: column; height: auto; padding: 1rem 0; gap: 12px; }
+  .tarefas-table .col-desc { display: none; }
+  .form-card { padding: 1.25rem; }
+}

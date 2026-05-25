@@ -1,0 +1,65 @@
+<div class="page-wrapper">
+  <header class="page-header">
+    <div class="header-content">
+      <h1 class="page-title">
+        <span class="title-icon">{{ modoEdicao ? '✏️' : '➕' }}</span>
+        {{ modoEdicao ? 'Editar Tarefa' : 'Nova Tarefa' }}
+      </h1>
+      <button class="btn btn-outline" (click)="cancelar()">← Voltar</button>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="alert alert-success" *ngIf="sucesso">{{ sucesso }}</div>
+    <div class="alert alert-error" *ngIf="erro">{{ erro }}</div>
+
+    <div class="loading" *ngIf="loading"><div class="spinner"></div><span>Carregando...</span></div>
+
+    <div class="form-card" *ngIf="!loading">
+      <form [formGroup]="form" (ngSubmit)="salvar()" novalidate>
+
+        <div class="form-group">
+          <label for="titulo" class="form-label">Título <span class="required">*</span></label>
+          <input id="titulo" type="text" class="form-control"
+            [class.is-invalid]="titulo?.invalid && titulo?.touched"
+            formControlName="titulo" placeholder="Ex: Implementar login" maxlength="200" />
+          <div class="invalid-feedback" *ngIf="titulo?.invalid && titulo?.touched">
+            <span *ngIf="titulo?.errors?.['required']">O título é obrigatório.</span>
+            <span *ngIf="titulo?.errors?.['maxlength']">Máximo de 200 caracteres.</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="descricao" class="form-label">Descrição</label>
+          <textarea id="descricao" class="form-control"
+            [class.is-invalid]="descricao?.invalid && descricao?.touched"
+            formControlName="descricao" rows="4"
+            placeholder="Descreva os detalhes da tarefa..." maxlength="1000"></textarea>
+          <div class="char-count">{{ descricao?.value?.length || 0 }}/1000</div>
+          <div class="invalid-feedback" *ngIf="descricao?.invalid && descricao?.touched">
+            <span *ngIf="descricao?.errors?.['maxlength']">Máximo de 1000 caracteres.</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="status" class="form-label">Status <span class="required">*</span></label>
+          <select id="status" class="form-control"
+            [class.is-invalid]="status?.invalid && status?.touched"
+            formControlName="status">
+            <option value="Pendente">Pendente</option>
+            <option value="Concluída">Concluída</option>
+          </select>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn-outline" (click)="cancelar()" [disabled]="salvando">Cancelar</button>
+          <button type="submit" class="btn btn-primary" [disabled]="salvando">
+            <span *ngIf="salvando" class="spinner-sm"></span>
+            {{ salvando ? 'Salvando...' : (modoEdicao ? 'Atualizar' : 'Criar Tarefa') }}
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </main>
+</div>

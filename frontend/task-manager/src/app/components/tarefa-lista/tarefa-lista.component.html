@@ -1,0 +1,62 @@
+<div class="page-wrapper">
+  <header class="page-header">
+    <div class="header-content">
+      <h1 class="page-title">
+        <span class="title-icon">✓</span>
+        Gerenciador de Tarefas
+      </h1>
+      <button class="btn btn-primary" (click)="nova()">+ Nova Tarefa</button>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="alert alert-success" *ngIf="sucesso">{{ sucesso }}</div>
+    <div class="alert alert-error" *ngIf="erro">{{ erro }}</div>
+
+    <div class="filtros">
+      <span class="filtros-label">Filtrar por:</span>
+      <button class="btn-filtro" [class.ativo]="filtroStatus === ''" (click)="filtrar('')">Todas</button>
+      <button class="btn-filtro pendente" [class.ativo]="filtroStatus === 'Pendente'" (click)="filtrar('Pendente')">Pendente</button>
+      <button class="btn-filtro concluida" [class.ativo]="filtroStatus === 'Concluída'" (click)="filtrar('Concluída')">Concluída</button>
+    </div>
+
+    <div class="loading" *ngIf="loading">
+      <div class="spinner"></div><span>Carregando tarefas...</span>
+    </div>
+
+    <div class="empty-state" *ngIf="!loading && tarefas.length === 0">
+      <div class="empty-icon">📋</div>
+      <p>Nenhuma tarefa encontrada.</p>
+      <button class="btn btn-primary" (click)="nova()">Criar primeira tarefa</button>
+    </div>
+
+    <div class="table-wrapper" *ngIf="!loading && tarefas.length > 0">
+      <table class="tarefas-table">
+        <thead>
+          <tr>
+            <th>#</th><th>Título</th><th>Descrição</th><th>Status</th><th>Criada em</th><th>Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let tarefa of tarefas" [class.concluida]="tarefa.status === 'Concluída'">
+            <td class="col-id">{{ tarefa.id }}</td>
+            <td class="col-titulo">{{ tarefa.titulo }}</td>
+            <td class="col-desc">{{ tarefa.descricao || '—' }}</td>
+            <td class="col-status">
+              <span class="badge" [class.badge-pendente]="tarefa.status === 'Pendente'" [class.badge-concluida]="tarefa.status === 'Concluída'">
+                {{ tarefa.status }}
+              </span>
+            </td>
+            <td class="col-data">{{ formatarData(tarefa.dataCriacao) }}</td>
+            <td class="col-acoes">
+              <button class="btn-acao" (click)="editar(tarefa.id)" title="Editar">✏️</button>
+              <button class="btn-acao" (click)="excluir(tarefa.id)" title="Excluir">🗑️</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="contagem" *ngIf="tarefas.length > 0">{{ tarefas.length }} tarefa(s) encontrada(s)</div>
+  </main>
+</div>
